@@ -1,6 +1,10 @@
-<p align="center"><img src="app/static/logo.svg" width="72" alt="ResumeTick logo"></p>
+ <p align="center"><img src="app/static/logo.svg" width="72" alt="ResumeTick logo"></p>
 <h1 align="center">ResumeTick</h1>
 <p align="center">Finds the weak lines in your resume and shows you how to fix each one.</p>
+
+<p align="center">
+  <a href="https://resumetick.onrender.com"><strong>🚀 Live Demo</strong></a>
+</p>
 
 ![ResumeTick landing page](docs/landing.jpg)
 
