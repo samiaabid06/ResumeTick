@@ -1,0 +1,34 @@
+{% from "_logo.html" import logo %}
+{% macro tab_link(name, url, label, icon) %}<a href="{{ url }}" {% if tab == name %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg><span>{{ label }}</span></a>{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ResumeTick{% endblock %}</title>
+<meta name="description" content="Finds the weak lines in your resume and shows you how to fix each one.">
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=5">
+<script src="/static/app.js?v=5" defer></script>
+</head>
+<body class="{% if signed_in %}has-tabs {% endif %}{% block body_class %}{% endblock %}">
+{% block page %}
+<header class="bar"><div class="wrap wide">
+<a class="logo" href="{{ '/dashboard' if signed_in else '/' }}" aria-label="ResumeTick, {{ 'dashboard' if signed_in else 'home' }}">{{ logo() }}</a>
+{% if signed_in %}
+<nav class="tabs" aria-label="Main">
+{{ tab_link('dashboard', '/dashboard', 'Dashboard', 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z') }}
+{{ tab_link('review', '/review', '<span class="long">Resume </span>Analysis'|safe, 'M5 3h14v18H5zM9 3v18M12 9h4M12 13h4') }}
+{{ tab_link('coach', '/coach', 'AI Coach', 'M4 5h16v11H11l-5 4v-4H4z') }}
+{{ tab_link('companies', '/companies', 'Companies', 'M3 8h18v12H3zM9 8V4h6v4M3 13h18') }}
+{{ tab_link('account', '/account', '<span class="long">My </span>Account'|safe, 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6') }}
+</nav>
+<form method="post" action="/logout"><button class="logout">Log out</button></form>
+{% endif %}
+</div></header>
+{% if crumbs %}<nav class="wrap wide crumbs" aria-label="Breadcrumb"><ol><li><a href="/dashboard">Dashboard</a></li>{% for label, url in crumbs %}<li>{% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}
+{% block main %}{% endblock %}
+{% endblock %}
+</body>
+</html>

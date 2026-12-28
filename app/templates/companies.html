@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Companies | ResumeTick{% endblock %}
+{% block main %}
+<main class="wrap mid stack">
+<div><h1>Where your skills fit</h1><p class="lead">{{ 'The ones you saved.' if saved else role ~ ' roles, closest match first.' }}</p></div>
+<div class="filters">
+<form method="get" action="/companies"><label>Role <select name="role" data-submit>{% for r in roles %}<option {% if r == role %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label><noscript><button class="btn line">Show</button></noscript></form>
+{% if saved %}<a class="btn dark-btn" href="/companies">Show all</a>{% else %}<a class="btn line" href="/companies?saved=1">Saved ({{ kept|length }})</a>{% endif %}
+</div>
+<div class="jobs">
+{% for c in companies %}
+<div class="job">
+<div class="job-name"><h2>{{ c.company }}</h2><div>{{ c.title }}</div><div>{{ c.city }}</div></div>
+<div class="job-skills"><b>You have {{ c.have|length }} of {{ c.have|length + c.missing|length }} typical skills</b>
+<div class="tags">{% for s in c.have %}<span>{{ s }}</span>{% endfor %}{% for s in c.missing %}<span class="need">{{ s }}</span>{% endfor %}</div></div>
+<div class="job-act"><a class="btn green" href="{{ c.link }}" target="_blank" rel="noopener noreferrer">Find openings</a>
+<form method="post" action="/companies/save"><input type="hidden" name="listing" value="{{ c.id }}"><input type="hidden" name="role" value="{{ role }}"><input type="hidden" name="saved" value="{{ 1 if saved else 0 }}"><button class="btn line" aria-label="{{ 'Remove' if c.id in kept else 'Save' }} {{ c.company }}">{{ 'Saved' if c.id in kept else 'Save' }}</button></form></div>
+</div>
+{% else %}<p>Nothing saved yet. Save a company to find it here.</p>{% endfor %}
+</div>
+<p class="muted">Skills are typical for this kind of role, not taken from a live job post. A dashed skill is not on your resume. “Find openings” searches LinkedIn.</p>
+</main>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set names = {'ai': 'AI Coach', 'basic': 'Built-in tip, not from the AI', 'old': 'Earlier answer'} %}
+{% block title %}AI Coach | ResumeTick{% endblock %}
+{% block main %}
+<main class="wrap coach stack">
+<div class="review-top"><div><h1>AI Coach</h1><p class="lead">Working from {{ filename }}, for a {{ role }} role.</p></div>
+{% if messages %}<form method="post" action="/coach/clear" data-confirm="Clear this chat? This cannot be undone."><button class="btn line">Clear chat</button></form>{% endif %}</div>
+{% if not ai_on %}<p class="notice">AI answers are off because no AI key is set. You get built-in tips from your review instead. The README explains how to add a key.</p>{% endif %}
+<div class="chat grow" id="chat" aria-live="polite">
+{% for m in messages %}
+{% set last_question = m.who == 'me' and (messages[loop.index:] | selectattr('who', 'equalto', 'me') | list | length) == 0 %}
+{% if m.who == 'error' %}
+<div class="error stack tight" role="alert"><p><b>The AI Coach could not answer.</b> {{ m.text }}</p>
+{% if (messages[loop.index:] | selectattr('who', 'equalto', 'me') | list | length) == 0 %}<form method="post" action="/coach" data-busy="Thinking…"><input type="hidden" name="retry" value="1"><button class="btn line" name="question" value="{{ (messages[:loop.index0] | selectattr('who', 'equalto', 'me') | list | last).text }}">Ask again</button></form>{% endif %}</div>
+{% else %}
+<div class="msg {{ m.who }}" {% if last_question %}id="latest"{% endif %}>{% if m.who != 'me' %}<span class="from">{{ names[m.who] }}</span>{% endif %}{{ m.text }}{% if m.who == 'ai' and '[' in m.text %}<span class="check">Fill in the parts in [brackets] with your own facts.</span>{% endif %}</div>
+{% endif %}
+{% else %}<p class="lead">{{ 'Ask about a line, a project, your skills or an interview. You can ask follow-up questions.' if ai_on else 'Pick a question to start.' }}</p>{% endfor %}
+</div>
+{% if questions %}<form method="post" action="/coach" class="chips" data-busy="Thinking…" data-chat>{% for q in questions %}<button class="btn line" name="question" value="{{ q }}">{{ q }}</button>{% endfor %}</form>{% endif %}
+<form method="post" action="/coach" class="ask-bar" data-busy="Thinking…" data-chat><input name="question" aria-label="Your question" placeholder="Type your question" maxlength="1000" required autocomplete="off"><button class="btn green">Ask</button></form>
+{% if ai_on %}<p class="muted fine">AI answers can be wrong. Only put facts on your resume that are true.</p>{% endif %}
+</main>
+{% endblock %}

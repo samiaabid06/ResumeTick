@@ -1,0 +1,34 @@
+{# How the AI review is going. The page script keeps this up to date while it runs. #}
+{% macro ai_progress(review) %}
+<section class="progress" data-review-status="{{ review.seconds }}" role="status">
+<h2>Your basic review is ready. The AI review is still running</h2>
+<ol class="stages">
+<li class="done">Resume read</li>
+<li class="done">Score and built-in checks</li>
+<li class="now">AI is reading each line <span data-seconds></span></li>
+</ol>
+<div class="working" aria-hidden="true"><i></i></div>
+<p class="muted">This usually takes 20 to 60 seconds. You can use every page while it works. <span data-slow hidden>It is slower than usual now, and it stops by itself after 2½ minutes.</span></p>
+<p class="ready" data-ready="done" hidden>The AI review is ready. <a href="/review">Show it</a>. What you typed stays.</p>
+<p class="ready" data-ready="failed" hidden>The AI review did not finish. <a href="/review">See why</a>. What you typed stays.</p>
+<noscript><p><a href="">Refresh to check again</a></p></noscript>
+</section>
+{% endmacro %}
+
+{% macro ai_retry(review, ai_cards) %}
+<section class="error stack tight" role="alert">
+<p><b>The AI review did not finish.</b> {{ review.message }}</p>
+<p>Your score is complete. {% if ai_cards %}Cards marked AI come from an earlier review. The others are built-in guidance, not from the AI.{% else %}The advice you see is built-in guidance, not from the AI.{% endif %}</p>
+{{ retry_button() }}
+</section>
+{% endmacro %}
+
+{# The answer was cut off or garbled, so only some lines have AI cards. #}
+{% macro ai_partial(review) %}
+<section class="notice stack tight" role="status">
+<p><b>The AI’s answer was incomplete.</b> What arrived is shown and marked AI. The other lines show built-in checks.{% if review.message %} The last try did not work: {{ review.message }}{% endif %}</p>
+{{ retry_button() }}
+</section>
+{% endmacro %}
+
+{% macro retry_button() %}<form method="post" action="/review/ai" data-busy="Starting…"><button class="btn line">Try the AI review again</button> <small>Uses one AI request.</small></form>{% endmacro %}

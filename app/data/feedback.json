@@ -1,0 +1,439 @@
+{
+  "topics": {
+    "ml": {
+      "words": "models?|machine learning|deep learning|neural|cnns?|rnns?|lstm|transformers?|classif\\w+|predict\\w*|forecast\\w*|regression|clustering|recogni\\w+|detecti\\w+|recommend\\w+|nlp|sentiment|llms?|rag|fine-?tun\\w+|opencv|computer vision|algorithms?",
+      "title": "machine learning|scientist|ai|ml",
+      "tools": ["PyTorch", "TensorFlow", "Python", "pandas"],
+      "notes": ["Says what you built, not how well it works", "Names the model, not what it learned from"],
+      "count": ["how much data it learned from", "How many images, rows or documents did you train and test it on?"],
+      "ask": [
+        ["how well it works", "What did it score on test data, such as accuracy, F1 or error?", "accura|f1|precision|recall|rmse|auc"],
+        ["who could use it", "Who could use the result, and what would it do for them?"],
+        ["why you chose this method", "What else did you try, and why did you choose this method?"],
+        ["which part was yours", "Which part did you do yourself: the data, the training, the testing or the app around it?"],
+        ["where people can try it", "Can people try it? If it is online, add the link."]
+      ],
+      "part": "Trained, tested or built",
+      "example": "trained the model",
+      "reader": "[who would use it]",
+      "result": [", reaching [score, such as accuracy or F1] on [number] test examples"],
+      "plain": [" to help {reader} [what it does for them]", ", after comparing it with [other methods you tried]"]
+    },
+    "mobile": {
+      "words": "android|ios|mobile|play store|kotlin|jetpack|flutter|apk",
+      "title": "android|ios|mobile|app developer",
+      "tools": ["Kotlin", "Java", "Android SDK", "Firebase"],
+      "notes": ["Says what you built, not who uses it", "Names the app, not what people can do in it"],
+      "count": ["how much you built", "How many screens or features did you build?"],
+      "ask": [
+        ["what people can do in it", "What can a user do in the app?"],
+        ["how many people use it", "How many downloads, testers or users does it have, if you know?"],
+        ["how well it works", "Does it start faster, crash less or work offline because of you? What did you measure?"],
+        ["where to get it", "Is it on the Play Store or GitHub? If so, add the link."],
+        ["which part was yours", "Which screens or features did you write yourself?"]
+      ],
+      "part": "Built, tested or designed",
+      "example": "built the login screen",
+      "reader": "[who uses {it}]",
+      "result": [[", used by [number of people]", "\\[number\\]"], ", with [result you measured, such as start time or rating]"],
+      "plain": [" so that {reader} can [what they can do in it]"]
+    },
+    "web": {
+      "words": "web ?sites?|web ?pages?|landing pages?|front-?end|responsive|components?|html|css|react|bootstrap|wordpress|web ?apps?|web applications?|portfolio|e-?commerce",
+      "title": "web|front-?end|full[- ]stack",
+      "tools": ["HTML", "CSS", "JavaScript", "React", "Node.js"],
+      "notes": ["Says what you built, not what visitors can do on it", "Names the page, not how well it works"],
+      "count": ["how much you built", "How many pages or components did you build?"],
+      "ask": [
+        ["who uses {it}", "Who uses {it}, and what can they do there?"],
+        ["how fast {they} {were}", "Did you improve the speed, phone layout or accessibility? What did you measure?"],
+        ["how many people visit {it}", "About how many people visit {it}, if you know?"],
+        ["which part was yours", "Which parts did you build yourself, such as forms, login or search?"],
+        ["where to see {it}", "Can people see {it} online? If so, add the link."]
+      ],
+      "part": "Built, tested or designed",
+      "example": "built the contact form",
+      "reader": "[who uses {it}]",
+      "result": [[", used by [number of visitors or users]", "\\[number\\]"], ", with [result you measured, such as page load time]"],
+      "plain": [" so that {reader} can [what they can do there]"]
+    },
+    "reports": {
+      "words": "reports?|reporting|dashboards?|charts?|graphs?|visuali[sz]\\w+|kpis?|metrics|insights?|trends?|analy[sz]\\w+|mis|power bi|tableau|pivot|summar(?:y|ies)|presentations?",
+      "title": "analyst|analytics|mis|reporting",
+      "tools": ["Excel", "Power BI", "Tableau", "SQL", "Python"],
+      "notes": ["Says what you made, not what {they} {were} used for", "Says what you made, not who read {it}"],
+      "count": ["how many you made", "How many reports, charts or dashboards did you make, and how often?", "weekly|daily|monthly|quarterly"],
+      "ask": [
+        ["what {they} {were} used for", "What did {people} decide or do after reading {it}?"],
+        ["who read {it}", "Who read {it}: a manager, a team or a client?", "AUDIENCE"],
+        ["what {they} showed", "Which numbers did {they} show, such as sales, costs or attendance?"],
+        ["what you found", "What did you find in the numbers that people had not noticed?"],
+        ["how much time {they} saved", "Did {they} replace manual work? About how many hours did that save?"]
+      ],
+      "part": "Made, checked or presented",
+      "example": "made the charts",
+      "reader": "[who read {it}]",
+      "result": [", used to [decision or task {they} supported]"],
+      "plain": [", covering [what {they} showed]", ", so that {reader} could [what they did next]"]
+    },
+    "data": {
+      "words": "clean\\w*|pre-?process\\w*|etl|scrap\\w+|data ?sets?|data collection|missing values|duplicates?|databases?(?! (?:schema|design))|sql quer\\w+|migrat\\w+|data(?! entry)",
+      "title": "data engineer|data entry|database",
+      "tools": ["SQL", "Python", "pandas", "Excel", "Spark"],
+      "notes": ["Says what you did, not how much data or what for", "Says you worked with data, not what you fixed"],
+      "count": ["how much data there was", "How many rows, files or records did you work with?"],
+      "ask": [
+        ["what you had to fix", "Did the data have problems, such as missing values, duplicates or mixed formats?", "duplicate|missing"],
+        ["who used it afterwards", "Who used the data afterwards, and for what?"],
+        ["how you checked it", "How did you check that the result was right?"],
+        ["what it saved", "Did your work save time or prevent errors? About how much?"],
+        ["where it came from", "Where did the data come from: a system, a website, forms or paper?"]
+      ],
+      "part": "Collected, cleaned or checked",
+      "example": "removed the duplicate rows",
+      "reader": "[who used {it}]",
+      "result": [", giving {who} [result, such as fewer errors or hours saved]"],
+      "plain": [" by [how you did it, such as removing duplicates or joining files]", ", so that {reader} could [what they used it for]"]
+    },
+    "docs": {
+      "words": "document(?:ed|ing)|(?:technical|api|code|project|software|user) documentation|guides?|(?:user|training|lab) manual|manuals|readme|wiki|sops?|handbooks?|tutorials?",
+      "title": "technical writer|documentation",
+      "tools": [],
+      "notes": ["Says what you wrote, not who used it", "Says what you wrote, not what it made easier"],
+      "ask": [
+        ["who used it", "Who used it, and when did they need it?"],
+        ["what it made easier", "What could people do without asking, once they had it?"],
+        ["how much it covered", "How many pages, steps or topics did it cover?"],
+        ["how it stayed correct", "Where was it kept, and how did you keep it up to date?"],
+        ["what was there before", "Was there a guide before? What did you change?"]
+      ],
+      "part": "Wrote, checked or updated",
+      "example": "wrote the setup steps",
+      "reader": "[who used it]",
+      "result": [", used by [number of people] to [what they could do with it]"],
+      "plain": [", so that {reader} could [what they could do without asking]"]
+    },
+    "testing": {
+      "words": "tests?|tested|testing|test cases?|qa|quality assurance|bugs?|defects?|debug\\w*|selenium|postman|unit tests?",
+      "title": "tester|testing|qa|quality",
+      "tools": [],
+      "notes": ["Says you tested, not what you found", "Says you tested, not how much or how"],
+      "count": ["how much you tested", "How many test cases did you write or run?"],
+      "ask": [
+        ["what you found", "How many problems did you find, and which was the most serious?"],
+        ["how you tested", "Did you test by hand or write automatic tests? With which tool?", "selenium|postman|pytest|manual|automat"],
+        ["what was fixed because of it", "What was fixed before release because of your checks?"],
+        ["who used your results", "Who did you report problems to, and how?"]
+      ],
+      "part": "Tested, reported or fixed",
+      "example": "wrote the test cases",
+      "reader": "[who fixed it]",
+      "result": [", finding [number] problems, such as [the most serious one]"],
+      "plain": [" by [how you tested, such as by hand or with a tool]", ", and reported [type of problem] to {reader}"]
+    },
+    "automation": {
+      "words": "automat(?:ed?|es|ing|ion)|macros?|rpa|cron",
+      "title": "automation",
+      "tools": ["Python", "Excel"],
+      "notes": ["Says what you automated, not how much time it saves", "Says what you automated, not who it helps"],
+      "ask": [
+        ["how much time it saves", "How long did it take by hand, and how long does it take now?"],
+        ["who it helps", "Who did this by hand before, and what can they do instead?"],
+        ["how often it runs", "How often does it run: every day, week or month?"],
+        ["how you know it works", "How do you notice when it fails?"],
+        ["what it prevents", "Did it stop a common mistake? Which one?"]
+      ],
+      "part": "Planned, wrote or tested",
+      "example": "wrote the script",
+      "reader": "[who did it by hand before]",
+      "result": [", taking [time now] instead of [time by hand]"],
+      "plain": [", so that {reader} can now [what they do instead]"]
+    },
+    "devops": {
+      "words": "deploy\\w*|docker|kubernetes|ci/?cd|aws|azure|gcp|cloud|jenkins|github actions|monitoring|linux|hosting|hosted|heroku",
+      "title": "devops|cloud|system admin\\w*",
+      "tools": ["Docker", "AWS", "Linux"],
+      "notes": ["Says what you set up, not what it made possible", "Says what you set up, not who uses it now"],
+      "ask": [
+        ["who can use it now", "Who can use it now that it is online? Add the link if you can.", "pipeline|ci/?cd|docker|kubernetes|jenkins|linux|monitor|backup"],
+        ["what became faster or safer", "What became faster or safer: releases, backups or fixing problems?"],
+        ["which steps you automated", "Which steps did you automate, and with which tool?"],
+        ["how you know it works", "How do you notice when something breaks?"],
+        ["how often it is updated", "How often do you update it, and how long does that take?"]
+      ],
+      "part": "Set up, deployed or monitored",
+      "example": "wrote the deployment script",
+      "reader": "[who uses {it}]",
+      "result": [", with [result you measured, such as uptime or release time]"],
+      "plain": [" so that {reader} can [what they can do now]"]
+    },
+    "support": {
+      "words": "customers?|customer support|customer service|quer(?:y|ies)|complaints?|calls?|tickets?|help ?desk|call cent(?:er|re)|guests?|patients?|inquiries|enquiries|client support",
+      "title": "support|service|call cent(?:er|re)|customer|help ?desk",
+      "tools": [],
+      "notes": ["Says you helped people, not how many or how well", "Says what you handled, not how it went"],
+      "count": ["how many people you helped", "About how many customer queries did you handle in a day or week?"],
+      "ask": [
+        ["how well it went", "Did reply time or customer satisfaction improve? How was it measured?"],
+        ["which channels you used", "Which channels did you use: phone, email, chat or in person?", "phone|e-?mail|chat|calls?|in person|counter"],
+        ["what you solved yourself", "Which queries did you solve yourself, and which did you pass on?"],
+        ["which tool you used", "Which ticketing or CRM tool did you use, if any?", "zendesk|freshdesk|salesforce|crm|jira"],
+        ["what people needed", "What did customers ask about most?"]
+      ],
+      "part": "Answered, solved or passed on",
+      "example": "answered the first calls",
+      "reader": "[which team]",
+      "result": [", with [result, such as reply time or satisfaction score]"],
+      "plain": [[" [how often, such as daily]", "daily|weekly"], [" by [phone, email or chat]", "phone|e-?mail|chat|calls?"], ", solving [common types of issue]"]
+    },
+    "social": {
+      "words": "social media|instagram|facebook|linkedin|twitter|youtube|content|campaigns?|posts?|reels?|seo|marketing|brand\\w*|newsletters?|ads|advertis\\w+|followers|engagement|keywords?|blogs?|copywriting|captions?",
+      "title": "marketing|content|seo|social media",
+      "tools": ["SEO", "Google Analytics", "Google Ads"],
+      "notes": ["Says what you did, not how far it reached", "Says what you published, not what came of it"],
+      "count": ["how much you published", "How many posts or campaigns did you create each month?"],
+      "ask": [
+        ["which platforms you used", "Which platforms did you work on?", "instagram|facebook|linkedin|youtube|twitter|whatsapp|google ads"],
+        ["whether people reacted", "Did reach or engagement improve? From what to what?", "engagement|reach"],
+        ["who it was for", "Who was the audience, and what did you want them to do?"],
+        ["who you worked with", "Did you work with a content, design or marketing team?", "team"],
+        ["how you chose the topics", "How did you decide what to publish?"]
+      ],
+      "part": "Wrote, designed or published",
+      "example": "wrote the captions",
+      "reader": "[audience]",
+      "result": [", contributing to [specific result, such as reach or engagement]"],
+      "plain": [[" on [platforms]", "instagram|facebook|linkedin|youtube|twitter|whatsapp| on "], [" for {reader}", " for "], ", covering [main topics or campaigns]"]
+    },
+    "teaching": {
+      "words": "taught|teach\\w*|tutor\\w*|mentor\\w*|students?|pupils?|workshops?|class(?:es)?|lessons?|lectures?|train(?:ed|ing)? (?:\\w+ )?(?:staff|employees|interns|members|people|volunteers|students|team)|training (?:sessions?|programs?)|curriculum|kids|children",
+      "title": "teacher|teaching|tutor|trainer|mentor|instructor",
+      "tools": [],
+      "notes": ["Says you taught, not who or how it helped", "Says you taught, not what or how often"],
+      "count": ["how many people you taught", "How many students or people did you teach?"],
+      "ask": [
+        ["how it helped them", "How did you know it helped: marks, feedback or attendance?"],
+        ["what level they were", "Which subject and level did you teach?"],
+        ["how often you taught", "How often did you teach, and for how long?", "weekly|daily"],
+        ["what you prepared", "Did you prepare your own lessons or material?"]
+      ],
+      "part": "Taught, prepared or assisted",
+      "example": "ran the practice sessions",
+      "reader": "[who you taught]",
+      "result": [", helping them [result you can show, such as better marks or regular attendance]"],
+      "plain": [", covering [topics] through [lessons, practice or projects]"]
+    },
+    "finance": {
+      "words": "invoices?|accounts? (?:payable|receivable)|accounting|ledgers?|gst|tax(?:es|ation)?|tally|budgets?|audit\\w*|reconcil\\w+|billing|expenses|bookkeeping|financial|bank\\w*|payments?",
+      "title": "account\\w*|finance|audit\\w*|bank\\w*",
+      "tools": ["Excel"],
+      "notes": ["Says what you handled, not how much", "Says what you handled, not how accurate it was"],
+      "count": ["how much you handled", "How many invoices or entries did you handle each month?"],
+      "ask": [
+        ["how accurate it was", "Did you find mistakes or recover money? How much?"],
+        ["how large the amounts were", "What total value did you handle, if you may share it?"],
+        ["which software you used", "Which software did you use, such as Excel or Tally?", "excel|tally|sap|quickbooks"],
+        ["whether it was on time", "Did you finish on time each month?"],
+        ["who used your work", "Who checked or used your work?"]
+      ],
+      "part": "Prepared, checked or entered",
+      "example": "checked the invoices",
+      "reader": "[who used {it}]",
+      "result": [", with [result, such as errors found or days saved at month end]"],
+      "plain": [[" using [software]", "using|excel|tally|sap| in "], ", [how you kept it accurate, such as checking totals against the bills]"]
+    },
+    "hr": {
+      "words": "recruit\\w*|hiring|hired|candidates?|interview\\w*|onboard\\w*|payroll|employees?|hr|human resources",
+      "title": "hr|recruit\\w*|talent|human resources",
+      "tools": ["Excel"],
+      "notes": ["Says what you handled, not for how many people", "Says you hired, not for which roles"],
+      "count": ["how many people it covered", "How many candidates or employees did you deal with each month?"],
+      "ask": [
+        ["which roles it was for", "Which roles or teams did you work for?"],
+        ["which steps were yours", "Which steps were yours: screening, calls, interviews or paperwork?"],
+        ["how long it took", "How long did it take to fill a role, and did that change?"],
+        ["how you kept track", "Which tool or sheet did you keep track in?", "excel|sheet|ats"]
+      ],
+      "part": "Screened, called or interviewed",
+      "example": "called the candidates",
+      "reader": "[which teams]",
+      "result": [", with [result, such as roles filled or time to hire]"],
+      "plain": [[" for {reader}", " for "], ", handling [the steps you did yourself]"]
+    },
+    "sales": {
+      "words": "sales(?! (?:data|reports?|summar|dashboards?|figures|trends?|analysis|forecast|teams?|records|predict|numbers|performance))|sold|sell\\w*|leads|targets?|revenue|retail|business development|cold call\\w*|upsell\\w*|deals?|negotiat\\w+|merchandis\\w+",
+      "title": "sales|business development|retail|store",
+      "tools": [],
+      "notes": ["Says you sold, not what or how much", "Says you sold, not how close you came to a target"],
+      "count": ["how many people you dealt with", "How many customers or leads did you speak to in a day or week?"],
+      "ask": [
+        ["what you sold", "What did you sell, and to whom?", "sold \\w+"],
+        ["how close you came to a target", "Did you have a target? What was it, and how close did you come?"],
+        ["how you won people over", "How did you follow up with people who were not sure?"],
+        ["whether people came back", "Did customers come back or recommend you?"]
+      ],
+      "part": "Sold, followed up or negotiated",
+      "example": "called the leads",
+      "reader": "[who you called back, and why]",
+      "result": [", reaching [sales figure or share of your target]"],
+      "plain": [" by [how you helped people choose]", ", and followed up with {reader}"]
+    },
+    "research": {
+      "words": "research\\w*|papers?|surveys?|literature|thesis|dissertation|experiments?|studied|study|case stud(?:y|ies)|findings",
+      "title": "research\\w*|thesis",
+      "tools": [],
+      "notes": ["Says what you studied, not what you found", "Names the topic, not how you studied it"],
+      "count": ["how much you studied", "How many papers, people or samples did you study?"],
+      "ask": [
+        ["what you found", "What did you find, in one sentence?"],
+        ["what question you asked", "What question were you trying to answer?"],
+        ["how you did it", "Which method did you use, such as a survey, interviews or an experiment?", "survey|interview|experiment"],
+        ["who used it", "Was it published, presented or used by someone?", "publish|present"]
+      ],
+      "part": "Read, collected or wrote",
+      "example": "collected the survey answers",
+      "reader": "[who read or used it]",
+      "result": [", finding that [main finding, with a number if you have one]"],
+      "plain": [[" using [method]", "using| by "], ", and shared it with {reader}"]
+    },
+    "software": {
+      "words": "apis?|endpoints?|schemas?|database design|back-?end|server|microservices?|modules?|features?|software|applications?|apps?|systems?|login|authentication|crud|chatbots?|bots?|portals?|platforms?|scripts?|integrat\\w+|full[- ]stack|code|coding|programs?|engine|tracker|calculator|games?|tools?",
+      "title": "developer|programmer|software|python|java|back-?end|engineer",
+      "tools": ["Python", "Java", "SQL", "FastAPI", "Django", "Flask", "Node.js", "MongoDB"],
+      "notes": ["Says what you built, not who uses it", "Names the project, not what people can do with it"],
+      "count": ["how much you built", "How many features, modules or APIs did you build?"],
+      "ask": [
+        ["what people can do with {it}", "What can a user do with {it}? Name the main function you wrote."],
+        ["how many people or records {they} can handle", "How many users or records can {they} handle, if you know?"],
+        ["how fast or reliable {they} {were}", "Did {they} become faster, more reliable or easier to maintain? What did you measure?"],
+        ["how you tested {it}", "How did you test {it}, and where can people use {it}?", "test|deploy"],
+        ["which part was yours", "Which part did you write yourself, and which part came from a team or a library?"]
+      ],
+      "part": "Built, tested or designed",
+      "example": "built the login page",
+      "reader": "[who uses {it}]",
+      "result": [[", handling [number of users or records]", "\\[number\\]"], ", with [result you measured, such as response time]"],
+      "plain": [" so that {reader} can [what they can do with {it}]"]
+    },
+    "design": {
+      "words": "designs?|brochures?|flyers?|layouts?|icons?|screens?|wireframes?|prototypes?|figma|logos?|posters?|banners?|mock-?ups?|ui/?ux|ux|user interface|user research|usability|personas?|canva|photoshop|illustrat\\w+|branding|thumbnails?|videos?",
+      "title": "design\\w*|ui|ux|graphic",
+      "tools": ["Figma", "Wireframing", "User research"],
+      "notes": ["Says what you designed, not who it helped", "Says what you designed, not what people thought of it"],
+      "count": ["how much you designed", "How many screens, pages or designs did you make?"],
+      "ask": [
+        ["what problem it solved", "Who was it for, and what problem did it solve for them?"],
+        ["what people thought of it", "Did you test it with people? How many, and what did you change afterwards?"],
+        ["where it was used", "Was it built or published? Where can people see it?"],
+        ["which tool you used", "Which tool did you use, such as Figma or Canva?", "figma|canva|photoshop|illustrator|xd"],
+        ["who you worked with", "Did you work with a developer or a client? What did you hand over?"]
+      ],
+      "part": "Sketched, designed or tested",
+      "example": "drew the wireframes",
+      "reader": "[who would use it]",
+      "result": [", seen or used by [number of people], with [feedback or result you received]"],
+      "plain": [[" for {reader}", " for "], ", after [how you learned what they needed]"]
+    },
+    "events": {
+      "words": "organi[sz]\\w+|events?|fest|coordinat\\w+|led|lead(?:ing)?|leadership|club|committee|hackathons?|seminars?|conference|teams?|headed|captain|sponsor\\w*|collaborat\\w+",
+      "title": "coordinator|volunteer\\w*|organi[sz]er|lead|captain|secretary|president|club|committee",
+      "tools": [],
+      "notes": ["Says you took part, not what you made happen", "Says what you ran, not how it turned out"],
+      "count": ["how many people were involved", "How many people took part or were on your team?"],
+      "ask": [
+        ["what you decided yourself", "What did you plan or decide yourself?"],
+        ["how it turned out", "What went well because of your part?"],
+        ["what you had to work with", "Did you have a budget or a deadline? How did you keep to it?"],
+        ["who you worked with", "Who did you work with, and what did you need from them?"]
+      ],
+      "part": "Planned, arranged or ran",
+      "example": "planned the schedule",
+      "reader": "[who you worked with]",
+      "result": [[", with [number] people", "\\[number\\]"], ", [result, such as finishing on time or raising more money]"],
+      "plain": [" by [what you planned or arranged yourself]", ", so that [what went well]"]
+    },
+    "office": {
+      "words": "data entry|office|admin\\w*|documents?|documentation|files?|filing|schedul\\w+|inventory|stock|orders?|logistics|procurement|purchas\\w+|vendors?|suppliers?|warehouse|attendance|records?|correspondence|e-?mails?|meetings?|front desk|reception\\w*",
+      "title": "admin\\w*|office|operations|clerk|assistant|logistics|warehouse",
+      "tools": ["Excel"],
+      "notes": ["Says what you handled, not how much or for whom", "Says what you handled, not what became easier"],
+      "count": ["how much you handled", "How many files, orders or requests did you handle in a day or week?"],
+      "ask": [
+        ["who depended on it", "Who depended on this work, and for what?"],
+        ["what became easier", "Did you make it faster or reduce mistakes? How?"],
+        ["which software you used", "Which software or system did you use?", "excel|sap|tally|system|software"],
+        ["how often you did it", "How often did you do it: daily, weekly or monthly?", "daily|weekly|monthly"],
+        ["how you kept it correct", "What did you do when something was missing or wrong?"]
+      ],
+      "part": "Entered, checked or arranged",
+      "example": "checked the entries",
+      "reader": "[who depended on it]",
+      "result": [", with [result, such as fewer mistakes or faster replies]"],
+      "plain": [[" using [software or process]", "using|excel| in "], ", so that {reader} could [what they needed it for]"]
+    },
+    "general": {
+      "words": "$^",
+      "title": "$^",
+      "tools": [],
+      "notes": ["Says what you did, not what came of it", "Says what you did, not how much or for whom"],
+      "count": ["how much you did", "How often did you do this, and for how long?"],
+      "ask": [
+        ["what came of it", "What was better or easier once you had done it?"],
+        ["who it was for", "Who needed this work, and what did they use it for?", "AUDIENCE"],
+        ["how big the task was", "How many people, items or tasks were involved?"],
+        ["how you did it", "Which tools or methods did you use?", "using"],
+        ["which part was yours", "Which part was yours, and which part was the team's?"]
+      ],
+      "part": "Planned, made or checked",
+      "example": "prepared the first draft",
+      "reader": "[who needed it]",
+      "result": [", with [result, such as time saved or work finished early]"],
+      "plain": [[" for {reader}", " for "], [" using [tools or method]", "using"], ", so that [what became easier]"]
+    }
+  },
+  "roles": {
+    "Data analyst": [["reports", "data", "ml"], "numbers, spreadsheets or reports"],
+    "Data scientist": [["ml", "data", "reports", "research"], "data, statistics or predictions"],
+    "ML engineer": [["ml", "data", "devops", "software"], "data, models or automation"],
+    "Python developer": [["software", "devops", "data", "testing", "web", "ml"], "code, scripts or automation"],
+    "Web developer": [["web", "software", "design", "testing", "devops", "mobile"], "websites, code or design"],
+    "Android developer": [["mobile", "software", "testing", "design", "web"], "apps, code or testing"],
+    "UI/UX designer": [["design", "web", "mobile", "research"], "design, user feedback or layouts"],
+    "Digital marketing": [["social", "design", "sales", "reports"], "content, campaigns or audience numbers"]
+  },
+  "tool_parts": {
+    "Excel": "formulas, pivot tables or charts",
+    "SQL": "joins, grouping or window functions",
+    "Python": "scripts, libraries or automation",
+    "Power BI": "DAX, data models or shared reports",
+    "Tableau": "calculated fields, filters or dashboards",
+    "pandas": "cleaning, joining or grouping data",
+    "machine learning": "feature selection, training or testing",
+    "JavaScript": "forms, API calls or page updates",
+    "React": "components, state or routing",
+    "HTML": "forms, layout or accessibility",
+    "CSS": "layout, phone sizes or animation",
+    "Java": "classes, collections or tests",
+    "Git": "branches, merges or reviews",
+    "Docker": "images, volumes or compose files",
+    "Figma": "components, prototypes or auto layout",
+    "Google Analytics": "goals, traffic sources or reports",
+    "SEO": "keywords, page titles or links"
+  },
+  "everyday_skills": "Machine learning, Deep learning, Statistics, Data visualisation, Social media, Content writing, User research, Wireframing",
+  "verbs": "achieve add address administer analyse analyze annotate answer apply arrange assemble assess assign attend audit automate calculate check clean code collaborate collect combine communicate compare compile complete conduct configure contact convert coordinate correct create curate customise customize deliver demonstrate deploy design detect develop digitise direct document draft edit engineer enhance enter establish evaluate execute explain explore extract fix follow forecast format gather generate guide handle host identify implement import improve increase inspect install integrate interview introduce investigate label launch maintain manage measure mentor merge migrate moderate modify monitor negotiate operate optimise optimize order organise organize pack perform pitch post prepare present process produce promote provide publish purchase raise receive recommend reconcile record recruit reduce refactor register repair replace report research resolve respond review revise schedule scrape screen serve solve sort source start store streamline summarise summarize supervise supply support survey test trace track train transcribe transfer transform translate tutor update upgrade upload validate verify visit visualise visualize volunteer welcome work",
+  "doubled": "plan map scan debug program ship tag run cut set win begin",
+  "irregular": {
+    "build": "built", "make": "made", "write": "wrote", "lead": "led", "teach": "taught", "sell": "sold", "draw": "drew", "drive": "drove",
+    "give": "gave", "take": "took", "hold": "held", "speak": "spoke", "find": "found", "bring": "brought", "grow": "grew", "keep": "kept",
+    "oversee": "oversaw", "send": "sent", "meet": "met", "run": "ran", "cut": "cut", "set": "set", "win": "won", "begin": "began", "buy": "bought"
+  },
+  "countable": "accounts ads algorithms announcements APIs applications apps articles assignments audits banners bills blogs brochures bugs calls campaigns candidates cases charts classes clients components complaints contracts customers dashboards databases datasets deals decks designs documents emails employees endpoints entries events experiments features files forms functions games graphs guests flyers images interns interviews invoices issues labels leads lessons letters logos machines meetings members models modules newsletters notebooks orders pages papers patients payments pictures pipelines plans policies posters posts presentations products programs projects proposals prototypes queries records reels reports requests resumes reviews samples screens scripts seminars servers sessions sites sketches slides sponsors stores stories students subscriptions surveys tables tests tickets tools transactions vendors videos visitors visits visualisations visualizations volunteers websites wireframes workshops",
+  "per": {
+    " in a day or week": "calls complaints customers emails entries files orders queries records requests tickets visits",
+    " each month": "bills blogs campaigns candidates invoices newsletters payments posts reels transactions",
+    ", and how often": "announcements meetings presentations reports sessions"
+  },
+  "amounts": {"data": "rows of", "content": "pieces of"},
+  "not_amounts": "entry analysis analytics science cleaning collection visualisation visualization pipeline pipelines sets base team model models quality management strategy creation calendar plan plans writer writing marketing structures"
+}

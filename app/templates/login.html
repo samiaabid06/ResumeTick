@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_logo.html" import logo %}
+{% block title %}{{ 'Sign up' if signup else 'Log in' }} | ResumeTick{% endblock %}
+{% block page %}
+<div class="door">
+<div class="door-side">
+<a class="logo big" href="/">{{ logo(38) }}</a>
+<div class="door-art"><div class="sheet tiny"><s>Worked on a college website project.</s><div><mark class="good">Built the college fest website in React and handled 1,200 sign-ups.</mark></div></div>
+<p class="same">Same work, told better.</p></div>
+<p class="door-foot">You can delete your resume at any time.</p>
+</div>
+<main class="door-form"><div>
+<nav class="switch" aria-label="Log in or sign up"><a href="/login" {% if not signup %}aria-current="page"{% endif %}>Log in</a><a href="/signup" {% if signup %}aria-current="page"{% endif %}>Sign up</a></nav>
+<h1>{{ 'Create your account' if signup else 'Welcome back' }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ '/signup' if signup else '/login' }}" class="fields">
+{% if signup %}<label>Full name<input name="name" autocomplete="name" required maxlength="80" value="{{ name }}"></label>{% endif %}
+<label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" value="{{ email }}"></label>
+<label>Password<input type="password" name="password" autocomplete="{{ 'new-password' if signup else 'current-password' }}" required {% if signup %}minlength="8"{% endif %} maxlength="200">
+{% if signup %}<small>At least 8 characters</small>{% endif %}</label>
+<button class="btn green large">{{ 'Create account' if signup else 'Log in' }}</button>
+</form>
+</div></main>
+</div>
+{% endblock %}

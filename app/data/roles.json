@@ -1,0 +1,18 @@
+{
+  "Data analyst": {"skills": ["SQL", "Excel", "Python", "Power BI", "Statistics", "Data visualisation"],
+    "profile": "analyse data reports dashboards business insights sales trends queries metrics kpi cleaning excel sql power bi tableau statistics stakeholders reporting"},
+  "Data scientist": {"skills": ["Python", "SQL", "Statistics", "Machine learning", "pandas", "Data visualisation"],
+    "profile": "machine learning models prediction classification regression clustering statistics experiments python pandas scikit-learn feature engineering datasets accuracy forecasting"},
+  "ML engineer": {"skills": ["Python", "Machine learning", "Deep learning", "PyTorch", "Docker", "Git"],
+    "profile": "train deploy deep learning neural networks pytorch tensorflow computer vision nlp llm inference pipelines docker model serving gpu transformers fine tuning"},
+  "Python developer": {"skills": ["Python", "SQL", "FastAPI", "REST APIs", "Git", "Docker"],
+    "profile": "python backend api django flask fastapi rest database server testing automation scripts postgresql authentication endpoints microservices"},
+  "Web developer": {"skills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Git"],
+    "profile": "website frontend html css javascript react node responsive components web pages user interface full stack mongodb express"},
+  "Android developer": {"skills": ["Kotlin", "Java", "Android SDK", "Firebase", "REST APIs", "Git"],
+    "profile": "android mobile app kotlin java jetpack compose play store firebase activities screens studio"},
+  "UI/UX designer": {"skills": ["Figma", "Wireframing", "User research", "HTML", "CSS"],
+    "profile": "design figma wireframes prototypes user research usability interface visual typography personas user flows"},
+  "Digital marketing": {"skills": ["SEO", "Google Analytics", "Google Ads", "Content writing", "Social media"],
+    "profile": "marketing seo campaigns social media content ads traffic engagement brand audience keywords email conversion"}
+}

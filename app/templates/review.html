@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_ai.html" import ai_partial, ai_progress, ai_retry %}
+{% from "_fix.html" import fix_card, saved_card %}
+{% block title %}Resume Analysis | ResumeTick{% endblock %}
+{% block body_class %}tinted{% endblock %}
+{% block main %}
+{% set words = ['', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things', 'Seven things', 'Eight things', 'Nine things'] %}
+<main class="wrap wide stack">
+<div class="review-top">
+<h1>{% if not fixes %}No weak lines left{% else %}{{ words[fixes] if fixes < 10 else fixes ~ ' things' }} to fix on your resume{% endif %}</h1>
+<div class="score"><div><span>Resume score</span><span><b>{{ info.score.total }}</b> of 100</span></div><div class="meter"><i style="width: {{ info.score.total }}%"></i></div></div>
+</div>
+{% if notice %}<p class="error" role="alert">{{ notice }}</p>{% endif %}
+{% if review.state == 'running' %}{{ ai_progress(review) }}
+{% elif review.state == 'failed' %}{{ ai_retry(review, info.ai_cards) }}
+{% elif review.state == 'none' %}<section class="notice stack tight"><p>These cards come from built-in checks. The AI can review your lines in more depth.</p><form method="post" action="/review/ai" data-busy="Starting…"><button class="btn green">Run the AI review</button> <small>Uses one AI request.</small></form></section>
+{% elif review.partial %}{{ ai_partial(review) }}
+{% endif %}
+{% if review.state == 'done' and (review.overview or review.steps) %}
+<section class="panel"><h2><span class="tag-ai">AI review</span> What stands out</h2>
+{% if review.overview %}<p>{{ review.overview }}</p>{% endif %}
+{% if review.steps %}<h3>Do these next</h3><ol class="next">{% for s in review.steps %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}</section>
+{% endif %}
+{% if info.todo %}
+<section class="panel tips"><h2>How to use the cards</h2>
+<ol>
+<li><b>Answer the questions that fit your work.</b> Skip the others. Not every line needs a number.</li>
+<li><b>Replace each <span class="blank">[placeholder]</span> with a real fact</b> that you could explain in an interview.</li>
+<li><b>No exact number?</b> Say how often you did it, how big the task was, which tools you used, or what people told you. An estimate such as “about 20 a week” is fine only if you can explain it.</li>
+</ol>
+<p class="muted">{% if info.ai_cards %}<span class="tag-ai">AI</span> cards were written by the AI from your resume. It reviews up to 10 lines at a time. {% endif %}<span class="tag-basic">Built-in check</span> cards come from fixed rules in ResumeTick, not from the AI.</p>
+</section>
+{% endif %}
+<div class="review">
+<article class="sheet">
+{% if info.missing %}<div class="missing"><h2>Missing from your resume</h2><ul>{% for m in info.missing %}<li>{{ m }}</li>{% endfor %}</ul></div>{% endif %}
+{% set card = namespace(number=0) %}
+{% for line in resume.lines %}
+{% set note, i = line.note, loop.index0 %}
+{% if line.kind == 'heading' %}<h2 class="part">{{ line.text }}</h2>
+{% elif loop.first %}<div class="name">{{ line.text }}</div>
+{% elif line.original %}{% if not note.good %}{% set card.number = card.number + 1 %}{% endif %}{{ saved_card(line, i) }}
+{% elif note and not note.good %}{% set card.number = card.number + 1 %}{{ fix_card(line, i, card.number, info.todo|length) }}
+{% else %}
+<div class="row" id="line-{{ i }}">
+<div {% if line.kind == 'bullet' %}class="bullet"{% endif %}>{% if note %}<mark class="good">{{ line.text }}</mark>{% else %}{{ line.text }}{% endif %}</div>
+{% if note %}<div class="note good"><span>{% if note.ai %}<span class="tag-ai">AI</span> {% endif %}{{ note.note }}</span></div>{% endif %}
+</div>
+{% endif %}
+{% endfor %}
+</article>
+<aside class="stack">
+{% if info.job %}
+<section><h2>Match with the job post</h2>
+{% if info.job.have or info.job.missing %}<p>You have {{ info.job.have|length }} of the {{ info.job.have|length + info.job.missing|length }} skills it names.</p>
+<div class="tags">{% for s in info.job.have %}<span>{{ s }}</span>{% endfor %}{% for s in info.job.missing %}<span class="need">{{ s }}</span>{% endfor %}</div>
+{% else %}<p>I couldn't find any known skills in that job post.</p>{% endif %}
+{% if info.job.words %}<p class="muted">Words it repeats that you don't use: {{ info.job.words|join(', ') }}.</p>{% endif %}</section>
+{% endif %}
+<section><h2>Skills to add next</h2>
+{% if info.learn %}<p>Common in {{ resume.role }} roles, but not on your resume.</p><div class="tags">{% for s in info.learn %}<span class="need">{{ s }}</span>{% endfor %}</div>
+{% else %}<p>You list all the main {{ resume.role }} skills.</p>{% endif %}
+{% if info.best_role and info.best_role != resume.role %}<p>Right now your resume reads most like a <b>{{ info.best_role }}</b> resume.</p>{% endif %}</section>
+<section><h2>How the score adds up</h2><dl>{% for name, got, most, why in info.score.parts %}<div><dt>{{ name }}<small>{{ why }}</small></dt><dd>{{ got }} of {{ most }}</dd></div>{% endfor %}</dl>
+<p class="muted">The score comes from these five fixed checks, not from the AI.</p></section>
+<section class="ask"><h2>Not sure about a card?</h2><p>Ask the coach what to do first.</p><a class="btn mint" href="/coach">Open AI Coach</a></section>
+<div class="links"><a href="/review/download">Download improved text (Word)</a><a href="/upload">Upload a new version</a>
+<form method="post" action="/review/delete" data-confirm="Delete your resume, chat and past scores? This cannot be undone."><button class="linkish">Delete my resume</button></form></div>
+</aside>
+</div>
+</main>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_logo.html" import logo %}
+{% block title %}ResumeTick: know what to fix on your resume{% endblock %}
+{% block page %}
+<div class="dark">
+<header class="wrap wide top">
+<a class="logo big" href="/">{{ logo(38) }}</a>
+<nav>
+<a class="how" href="#how">How it works</a>
+{% if signed_in %}<a class="btn mint" href="/dashboard">My dashboard</a>
+{% else %}<a href="/login">Log in</a><a class="btn mint" href="/signup">Sign up</a>{% endif %}
+</nav>
+</header>
+<section class="wrap wide hero">
+<div>
+<h1>Know what to fix before a recruiter sees it</h1>
+<p>Upload your resume. ResumeTick shows you how to improve each weak line, answers your questions, and suggests companies that match your skills.</p>
+<a class="btn mint large" href="{{ '/dashboard' if signed_in else '/signup' }}">{{ 'Open my dashboard' if signed_in else 'Review my resume' }}</a>
+</div>
+<div class="sheet small">
+<div class="sheet-head"><div class="name">Ananya Rao</div><div class="muted">Data analyst, Pune</div></div>
+<div class="fix">
+<div class="was"><h4>Original bullet</h4><p>Responsible for making reports for the sales team.</p></div>
+<div><h4>What’s missing</h4><p>Your sentence describes your responsibility but does not explain the outcome.</p></div>
+<div class="new"><h4>Suggested rewrite</h4><p>Made <span class="blank">[number]</span> reports for the sales team, used to <span class="blank">[decision or task they supported]</span>.</p></div>
+</div>
+<div class="row"><div><mark class="good">Cut weekly reporting from 6 hours to 40 minutes with a Python script.</mark></div><div class="note good">Strong line. It says what you did and backs it with a number.</div></div>
+</div>
+</section>
+</div>
+<section class="wrap wide section" id="how">
+<h2>From upload to a list of places to apply</h2>
+<div class="steps">
+<div><h3>1. Upload it</h3><p>Add a PDF or Word file and say which role you want. The role decides what advice you get.</p></div>
+<div><h3>2. Work through the cards</h3><p>Each card takes one line, says what is missing, asks what you can add, and gives you a better version to finish.</p></div>
+<div><h3>3. Pick where to apply</h3><p>See companies that hire for your role, the skills you already have, and the ones you still need.</p></div>
+</div>
+</section>
+<section class="wrap wide section split top-line">
+<div><h2>A score you can explain</h2><p class="lead">Five checks add up to 100. You always see which one is holding you back.</p></div>
+<dl class="checks">
+<div><dt>Clear wording</dt><dd>Lines start with what you did, not “responsible for”.</dd></div>
+<div><dt>Skills for the role</dt><dd>The tools your target role usually asks for.</dd></div>
+<div><dt>Results with numbers</dt><dd>How many, how much, or how often.</dd></div>
+<div><dt>Contact details</dt><dd>Email, phone and a link to your work.</dd></div>
+<div><dt>Sections</dt><dd>Skills, education, and projects or experience.</dd></div>
+</dl>
+</section>
+<section class="mint-band"><div class="wrap wide section split">
+<div><h2>Ask about your resume</h2><p class="lead">The coach has read your resume, so you never have to explain your background first.</p></div>
+<div class="chat"><div class="msg me">What is the weakest part of my resume?</div><div class="msg coach white">Your internship line. “Responsible for making reports” hides what you did. Start with an action and say what changed.</div></div>
+</div></section>
+<section class="wrap wide section split end"><h2>Your next application can be a better one</h2><a class="btn green large" href="{{ '/dashboard' if signed_in else '/signup' }}">{{ 'Open my dashboard' if signed_in else 'Create an account' }}</a></section>
+<footer class="foot"><div class="wrap wide"><span>ResumeTick. You can delete your resume at any time.</span><nav><a href="#how">How it works</a>{% if signed_in %}<a href="/account">Account</a>{% else %}<a href="/login">Log in</a><a href="/signup">Sign up</a>{% endif %}</nav></div></footer>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_ai.html" import ai_partial, ai_progress, ai_retry %}
+{% from "_fix.html" import tag %}
+{% block title %}Dashboard | ResumeTick{% endblock %}
+{% block body_class %}tinted{% endblock %}
+{% block main %}
+<main class="wrap wide stack">
+{% if not resume %}
+<div><h1>Welcome to ResumeTick, {{ first_name }}</h1><p class="lead">Add your resume to begin. Everything below is built from it.</p></div>
+<section class="panel start-here">
+<div><h2>Add your resume</h2><p>A PDF or Word file. The score is ready in a second or two{{ ', and the AI review follows' if ai_on }}.</p></div>
+<a class="btn green large" href="/upload">Upload resume</a>
+</section>
+<section class="panel">
+<h2>What you get after that</h2>
+<dl class="checks">
+<div><dt>Resume Analysis</dt><dd>A score out of 100 with the reason for every point, and a card for each weak line: what is missing, what you can add, and a rewrite to finish.</dd></div>
+<div><dt>AI Coach</dt><dd>{{ 'Ask anything about your resume and get an answer based on what is in it.' if ai_on else 'Quick answers from built-in checks. Add an AI key to ask anything.' }}</dd></div>
+<div><dt>Companies</dt><dd>Companies that hire for your role, with the skills you have and the ones you still need.</dd></div>
+</dl>
+<p class="muted">All three need a resume first.</p>
+</section>
+{% else %}
+<div class="review-top">
+<div><h1>Welcome back, {{ first_name }}</h1><p class="lead">{{ resume.role }} resume: {{ resume.filename }}</p></div>
+<a class="btn line" href="/upload">Upload a new version</a>
+</div>
+{% if review.state == 'running' %}{{ ai_progress(review) }}{% elif review.state == 'failed' %}{{ ai_retry(review, info.ai_cards) }}{% elif review.partial %}{{ ai_partial(review) }}{% endif %}
+<div class="review">
+<div class="stack">
+<section class="panel">
+<div class="review-top"><h2>Latest analysis</h2>
+<div class="score"><div><span>Resume score</span><span><b>{{ info.score.total }}</b> of 100</span></div><div class="meter"><i style="width: {{ info.score.total }}%"></i></div></div></div>
+{% if review.state == 'done' and review.overview %}<p><span class="tag-ai">AI review</span> {{ review.overview }}</p>{% endif %}
+{% if fixes %}
+<h3>Fix these first</h3>
+<ul class="todo">
+{% for m in info.missing[:2] %}<li><span>{{ m }}</span></li>{% endfor %}
+{% for i, line in weak %}<li><a href="/review#line-{{ i }}">{{ line.text }}</a><span>{{ tag(line.note) }} {{ line.note.note }}</span></li>{% endfor %}
+</ul>
+{% else %}<p>No weak lines left. Compare it with a real job post next.</p>{% endif %}
+<a class="btn green start" href="/review">{{ 'Open analysis (' ~ fixes ~ ' to fix)' if fixes else 'Open analysis' }}</a>
+</section>
+<section class="panel">
+<h2>Past analyses</h2>
+{% if history %}
+<table><thead><tr><th scope="col">Uploaded</th><th scope="col">File</th><th scope="col">Role</th><th scope="col">Score</th></tr></thead>
+<tbody>{% for h in history %}<tr><td><time datetime="{{ h.created }}">{{ h.created[:10] }}</time></td><td>{{ h.filename }}</td><td>{{ h.role }}</td><td><b>{{ h.score }}</b></td></tr>{% endfor %}</tbody></table>
+<p class="muted">Scores are kept for each upload. Only the latest resume can be opened.</p>
+{% else %}<p class="muted">Each new upload will be listed here with its score, so you can see your progress.</p>{% endif %}
+</section>
+</div>
+<aside class="stack">
+<section class="ask"><h2>AI Coach</h2><p>{{ 'It has read your resume. Ask it anything.' if ai_on else 'Quick answers from built-in checks.' }}</p>
+<form method="post" action="/coach" class="stack tight" data-busy="Thinking…">{% for q in questions %}<button class="btn ghost" name="question" value="{{ q }}">{{ q }}</button>{% endfor %}</form>
+<a class="btn mint" href="/coach">Open AI Coach</a></section>
+<section><h2>Your skills</h2>
+{% if info.skills %}<div class="tags">{% for s in info.skills[:12] %}<span>{{ s }}</span>{% endfor %}</div>{% else %}<p>No known skills found yet. Add a Skills section.</p>{% endif %}
+{% if info.learn %}<p>To add for {{ resume.role }}:</p><div class="tags">{% for s in info.learn %}<span class="need">{{ s }}</span>{% endfor %}</div>{% endif %}</section>
+<section><h2>Closest companies</h2>
+<dl>{% for c in companies %}<div><dt>{{ c.company }}</dt><dd>{{ c.have|length }} of {{ c.have|length + c.missing|length }} skills</dd></div>{% endfor %}</dl>
+<a href="/companies">See all companies</a></section>
+</aside>
+</div>
+{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add your resume | ResumeTick{% endblock %}
+{% block main %}
+<main class="wrap narrow stack roomy">
+<h1>{{ 'Upload a new version' if has_resume else 'Add your resume' }}</h1>
+{% if need %}<p class="notice" role="status">{{ need }}</p>{% endif %}
+{% if has_resume %}<p class="lead">This replaces your current resume and clears the coach chat. Your past scores stay on the dashboard.</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/upload" enctype="multipart/form-data" class="stack roomy" data-busy="Reading your resume…">
+<div class="drop">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 30V9m-9 9l9-9 9 9M7 29v7h30v-7" fill="none" stroke="#0b6b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<strong id="file-name" aria-live="polite">Drop your file here or choose one</strong>
+<span class="muted">PDF or Word, up to {{ max_mb }} MB</span>
+<input type="file" name="file" accept=".pdf,.docx" required aria-label="Resume file">
+</div>
+<fieldset><legend>Which role do you want?</legend><div class="chips">
+{% for r in roles %}<label class="chip"><input type="radio" name="role" value="{{ r }}" {% if r == role %}checked{% endif %}><span>{{ r }}</span></label>{% endfor %}
+</div></fieldset>
+<label class="big-label"><span>Job description <span class="muted">(optional)</span></span>
+<textarea name="job_post" rows="4" maxlength="10000" placeholder="Paste a job post to compare your resume with it">{{ job_post }}</textarea></label>
+{% if ai_host %}<p class="muted">Your resume text is sent to the AI service at {{ ai_host }} to write the notes. Email addresses and phone numbers are taken out first.</p>{% endif %}
+<button class="btn green large start">Review my resume</button>
+</form>
+</main>
+{% endblock %}

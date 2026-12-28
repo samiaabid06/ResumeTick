@@ -1,0 +1,53 @@
+{# One card for each weak line. AI notes and built-in notes have the same parts, so they share this card. #}
+
+{% macro tag(note) %}{% if note.ai %}<span class="tag-ai">AI</span>{% else %}<span class="tag-basic">Built-in check</span>{% endif %}{% endmacro %}
+
+{# Says so when one part of an AI card came from the built-in checks. #}
+{% macro by(note, part) %}{% if note.ai and part in (note.builtin or []) %} <span class="tag-basic">Built-in check</span>{% endif %}{% endmacro %}
+
+{# Some PDFs lose their bullet symbols, so the section decides. #}
+{% macro original(line) %}{{ 'Original bullet' if line.section in ('experience', 'projects') else 'Original line' }}{% endmacro %}
+
+{% macro editor(line, i, text, label) %}
+<details class="edit"><summary class="btn line">{{ label }}</summary>
+<form method="post" action="/review/line/{{ i }}" data-edit="{{ line.original or line.text }}">
+<label for="edit-{{ i }}">Your version. Your original resume does not change while you type.</label>
+<textarea id="edit-{{ i }}" name="text" rows="4" maxlength="1000" required>{{ text }}</textarea>
+<p class="left" data-left role="status">{% if text|blanks_in %}Replace the parts in [brackets] with your own facts before you save.{% endif %}</p>
+<div class="acts"><button class="btn green">Save to my improved copy</button><button type="button" class="btn line" data-copy hidden>Copy my version</button></div>
+</form></details>
+{% endmacro %}
+
+{% macro fix_card(line, i, number, total) %}
+{% set note = line.note %}
+<section class="fix" id="line-{{ i }}" aria-labelledby="fix-{{ i }}">
+<header><h3 id="fix-{{ i }}">{{ tag(note) }} {{ note.note }}</h3><span class="muted">{{ number }} of {{ total }}</span></header>
+<div class="was"><h4>{{ original(line) }}</h4><p>{{ line.text }}</p></div>
+<div class="parts">
+<div class="side">
+{% if note.missing %}<div><h4>What’s missing{{ by(note, 'missing') }}</h4><p>{{ note.missing }}</p></div>{% endif %}
+{% if note.add %}<div><h4>What you can add{{ by(note, 'add') }}</h4><ul>{% for ask in note.add %}<li>{{ ask }}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+<div class="side">
+{% if note.rewrite %}<div class="new"><h4>Suggested rewrite{{ by(note, 'rewrite') }}</h4><p>{{ note.rewrite|blanks }}</p><button type="button" class="btn line" data-copy="{{ note.rewrite }}" hidden>Copy suggested rewrite</button></div>{% endif %}
+{% if note.plain %}<div class="new plain"><h4>If you have no numbers{{ by(note, 'plain') }}</h4><p>{{ note.plain|blanks }}</p><button type="button" class="btn line" data-copy="{{ note.plain }}" hidden>Copy this version</button></div>{% endif %}
+</div>
+</div>
+{% if (note.rewrite ~ note.plain)|blanks_in %}<p class="rule">Replace the bracketed placeholders with your actual achievements. Do not use numbers you cannot verify.</p>{% endif %}
+{{ editor(line, i, note.rewrite or line.text, 'Edit the rewrite' if note.rewrite else 'Edit this line') }}
+</section>
+{% endmacro %}
+
+{# After saving: the original and the improved line side by side. #}
+{% macro saved_card(line, i) %}
+{% set note = line.note %}
+<section class="fix saved" id="line-{{ i }}" aria-labelledby="fix-{{ i }}">
+<header><h3 id="fix-{{ i }}"><span class="tag-you">Your edit</span> {{ 'Saved in your improved copy' if note.good else 'Saved, and it could still say more' }}</h3></header>
+<div class="parts">
+<div class="was"><h4>{{ original(line) }}</h4><p>{{ line.original }}</p></div>
+<div class="new"><h4>Your improved line</h4><p>{{ line.text }}</p><button type="button" class="btn line" data-copy="{{ line.text }}" hidden>Copy improved line</button></div>
+</div>
+<p>{{ note.note if note.good else note.missing or note.note }}</p>
+<div class="acts"><form method="post" action="/review/line/{{ i }}/undo"><button class="btn line">Undo</button></form>{{ editor(line, i, line.text, 'Edit again') }}</div>
+</section>
+{% endmacro %}
